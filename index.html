@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Missing: 8 friends, 11 days</title>
+<meta name="description" content="Eight friends. Eleven days. Last seen leaving the GTA.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='13' r='8' fill='%23d7261e'/><path d='M16 20v10' stroke='%23111' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+</defs></svg>
+
+<div id="loader" role="status"><span id="pct">0</span><small>opening the file</small></div>
+
+<header id="hud" hidden>
+  <button id="where" type="button" aria-label="Open the list of days"><b id="hudDay">Jan 1</b><span id="hudPlace"></span></button>
+  <div id="spend" aria-live="off"><small>spent</small><b id="hudSpend">$0</b></div>
+</header>
+<nav id="index" hidden aria-label="Days"><button id="closeIndex" type="button">Close</button><ol id="dayList"></ol></nav>
+
+<main>
+  <section id="hero" class="scene hero" data-clip="hero" data-len="200">
+    <div class="stage">
+      <img class="still" src="media/hero.jpg" alt=""><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      <p class="side l">Case 01&#8211;11<br>2027</p><p class="side r">Last seen<br>GTA, 7:00 AM</p>
+      <h1><span>Gone</span><span>missing</span></h1>
+      <p class="herosub">8 friends. 11 days. One ship.</p>
+      <p class="hint">Scroll. The footage only rolls when you do.</p>
+    </div>
+  </section>
+
+  <section id="poster">
+    <h2>Have you seen them?</h2>
+    <div id="crew" role="img" aria-label="Eight doodled travellers with holiday gear"></div>
+    <p class="mono">You have. They're on a boat.</p>
+    <dl class="legend"><div><dt class="stamp exact">Exact spot</dt><dd>Filmed right there.</dd></div><div><dt class="stamp area">Same area</dt><dd>Same city or island.</dd></div><div><dt class="stamp stand">Re-enactment</dt><dd>Stand-in footage. Tap <i>the real thing</i> to watch someone do it there.</dd></div></dl>
+  </section>
+
+  <div class="tape t1" aria-hidden="true"><p></p></div>
+
+  <section id="board" data-len="340">
+    <div class="stage"><h2>Follow the string</h2><div id="map"></div></div>
+  </section>
+
+  <div id="days"></div>
+
+  <section id="end">
+    <h2>Case closed</h2>
+    <div class="receipt"><p class="rh">What it cost, each</p><ul id="receipt"></ul><p class="rt"><span>Total</span><b id="total"></b></p><p class="rx">If you say yes to extras</p><ul id="extras"></ul><p class="rn">CAD per person. Flights, ship, hostel, food and the last airport Uber not included.</p></div>
+    <details id="credits"><summary>Who shot this</summary><ul></ul></details>
+  </section>
+</main>
+<noscript><p style="padding:2rem">This page needs JavaScript to play the footage.</p></noscript>
+<script src="data/trip.js"></script>
+<script src="data/scenes.js"></script>
+<script src="data/credits.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
