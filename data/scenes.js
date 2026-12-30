@@ -36,10 +36,8 @@ window.SCENES = {
   "Jan 5|Town walk": { clip: "philipsburg", name: "Philipsburg", spot: "area", say: "Shops on Front Street, sea on the Boardwalk. Salt in your hair.", watch: ["_jx-DF93FFQ", 165, "Brian 360"] },
   "Jan 5|Istanbul Kebab": { clip: "kebab", cost: "Food, not in the total", tall: 1, spot: "stand", say: "You drove, hiked and got jet-blasted. Eat." },
 
-  "Jan 6|Pick up the cars": { clip: "cars", spot: "stand", say: "Keep left. Say it out loud. Keep left.", watch: ["8ES3aEcEDdQ", 115, "Living in St. Kitts and Nevis"] },
   "Jan 6|Start the hike": { clip: "liamuiga", cost: "Covered by the guide fee", name: "Mount Liamuiga", spot: "stand", say: "Vines, roots, mud. Halfway up, the trail stops being polite.", watch: ["DL4LC3OBDEg", 333, "Explorcation"] },
   "Jan 6|Crater rim": { clip: "crater", cost: "Covered by the guide fee", spot: "stand", say: "The trees stop. The ground drops. You're looking into a volcano.", watch: ["DL4LC3OBDEg", 463, "Explorcation"] },
-  "Jan 6|Black Rocks": { clip: "blackrocks", spot: "stand", say: "Old lava, black as tar, with the Atlantic hitting it.", watch: ["HiJHYYm2Dyo", 138, "Manfromrock TV"] },
   "Jan 6|Timothy Hill": { clip: "timothy", spot: "stand", say: "Two seas in one frame. Rough Atlantic on one side, calm Caribbean on the other.", watch: ["2atQcFewiKY", 8, "IrixGuy's Adventure Channel"] },
 
   "Jan 7|Taxi to the dive shop": { clip: "taxi", spot: "area", say: "First ones off the ship. The island is still waking up.", watch: ["2Ov478lU_Mo", 118, "SulkierLeader6", "an open-air taxi ride"] },

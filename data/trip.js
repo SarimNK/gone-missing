@@ -1,6 +1,6 @@
 /* made by tools/sync.py from the plan: do not edit by hand */
 window.TRIP = {
- "total": 624,
+ "total": 597,
  "people": 8,
  "days": [
   {
@@ -470,9 +470,9 @@ window.TRIP = {
    "date": "Jan 6",
    "weekday": "Wed",
    "place": "St Kitts",
-   "headline": "Drive yourselves: guided Mount Liamuiga volcano hike, then the Atlantic road",
-   "cost": 148,
-   "theme": "Mount Liamuiga, Black Rocks, Timothy Hill",
+   "headline": "Guided Mount Liamuiga volcano hike, then a taxi to Timothy Hill",
+   "cost": 121,
+   "theme": "Mount Liamuiga, Timothy Hill",
    "aboard": "5:30",
    "stops": [
     {
@@ -484,18 +484,10 @@ window.TRIP = {
      "hard": false
     },
     {
-     "time": "8:30",
-     "title": "Pick up the cars",
-     "note": "Double Y, Port Zante cruise terminal. 2 cars, 4 people each",
-     "cost": 42,
-     "extra": "",
-     "hard": true
-    },
-    {
      "time": "9:00",
      "title": "Meet the guide",
-     "note": "MaPau Casino, Port Zante. Follow them to the trail, 40–60 min",
-     "cost": 106,
+     "note": "Mapau Casino, Port Zante. Be there by 8:50. Booked for 8",
+     "cost": 107,
      "extra": "",
      "hard": true
     },
@@ -517,40 +509,40 @@ window.TRIP = {
     },
     {
      "time": "2:15",
-     "title": "Back at the cars",
-     "note": "Around the north end of the island next, about 13 km",
+     "title": "Off the trail",
+     "note": "The guide drives you back, 40–60 min",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "2:45",
-     "title": "Black Rocks",
-     "note": "Lava cliffs, big waves. 15 minutes for photos, no swimming",
+     "time": "3:00",
+     "title": "Back at Port Zante",
+     "note": "Booked as 6 hours. With 8 people it may run later",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "3:50",
+     "time": "3:15",
+     "title": "Taxi to Timothy Hill",
+     "note": "10–15 min. One van for 8: a taxi, or a driver booked ahead",
+     "cost": 14,
+     "extra": "",
+     "hard": false
+    },
+    {
+     "time": "3:30",
      "title": "Timothy Hill",
-     "note": "Must-do photo: two seas at once. There by 3:30? Drive the peninsula too",
+     "note": "Must-do photo: two seas at once. Stay about 20 min",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
      "time": "4:30",
-     "title": "Hand back the cars",
-     "note": "Port Zante. Fill both tanks on the way",
-     "cost": 0,
-     "extra": "",
-     "hard": true
-    },
-    {
-     "time": "4:50",
      "title": "Back at the ship",
-     "note": "All aboard about 5:30, sails 6 PM",
+     "note": "5:00 at the latest. All aboard about 5:30, sails 6 PM",
      "cost": 0,
      "extra": "",
      "hard": true

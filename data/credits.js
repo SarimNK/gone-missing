@@ -156,11 +156,6 @@ window.CREDITS = [
 "by": "Pexels"
 },
 {
-"what": "Pick up the cars",
-"url": "https://www.pexels.com/video/4832602/",
-"by": "Pexels"
-},
-{
 "what": "Mount Liamuiga",
 "url": "https://www.pexels.com/video/36657221/",
 "by": "Pexels"
@@ -168,11 +163,6 @@ window.CREDITS = [
 {
 "what": "Crater rim",
 "url": "https://www.pexels.com/video/39204264/",
-"by": "Pexels"
-},
-{
-"what": "Black Rocks",
-"url": "https://www.pexels.com/video/11711977/",
 "by": "Pexels"
 },
 {
