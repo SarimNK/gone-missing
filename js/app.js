@@ -32,11 +32,12 @@
   };
   const logHTML = (list, night) => list.length ? `<div class="log${night ? " night" : ""}"><ul>${list.map(s => `<li class="${s.hard ? "hot" : ""}"><time>${s.hard ? ring(esc(when(s.time))) : esc(when(s.time))}</time><div><b>${esc(s.title)}</b>${s.note ? `<p>${esc(s.note)}</p>` : ""}</div>${s.cost || s.extra ? `<em>${s.cost ? money(s.cost) : "optional +" + money(num(s.extra))}</em>` : ""}</li>`).join("")}</ul></div>` : "";
 
+  const MAPS = { "Jan 5": ["st-maarten/", "Open the Jeep map"] }; // days with their own interactive map
   $("#days").innerHTML = days.filter(d => d.stops.length).map(d => {
     const n = d.date.split(" ")[1], pics = (window.COVERS[d.date] || []).map(k => `<figure><img loading="lazy" src="media/${k}.jpg" alt=""></figure>`).join("");
     let html = `<section class="day" id="${slug(d.date)}" data-day="${d.date}" data-name="${esc(d.place)}" data-spent="${spent}"><div class="big" aria-hidden="true">${n}</div>
       <div class="folder"><span class="tab">${d.weekday} ${d.date}</span><div class="body"><div><h2>${esc(d.place.replace(/, board$/, ""))}</h2><p class="line">${esc(d.headline)}</p>
-      <div class="nums"><span>Budget<b>${money(d.cost)}</b></span>${d.aboard ? `<span>All aboard<b>${ring(d.aboard + " PM")}</b></span>` : ""}</div></div><div class="pics">${pics}</div></div></div></section>`;
+      <div class="nums"><span>Budget<b>${money(d.cost)}</b></span>${d.aboard ? `<span>All aboard<b>${ring(d.aboard + " PM")}</b></span>` : ""}</div></div><div class="pics">${pics}</div></div>${MAPS[d.date] ? `<a class="tomap" href="${MAPS[d.date][0]}"><img loading="lazy" src="${MAPS[d.date][0]}cover.jpg" alt=""><span>${MAPS[d.date][1]}</span></a>` : ""}</div></section>`;
     let buf = [], night = false;
     const flush = () => { html += logHTML(buf, night); buf = []; };
     d.stops.forEach(s => {

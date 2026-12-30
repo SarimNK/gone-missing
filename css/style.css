@@ -133,6 +133,9 @@ a{color:inherit}
 .ring svg{position:absolute;inset:-7px -12px;width:calc(100% + 24px);height:calc(100% + 14px);overflow:visible;fill:none;stroke:var(--red);stroke-width:3;pointer-events:none}
 .ring path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .9s .2s ease-out;vector-effect:non-scaling-stroke}
 .seen .ring path{stroke-dashoffset:0}
+.tomap{position:relative;display:block;margin:-3px 0 0;border:3px solid var(--ink);overflow:hidden;color:#fff;text-decoration:none;height:clamp(150px,24vw,270px)}
+.tomap img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:scale .6s cubic-bezier(.2,.8,.2,1)}.tomap:hover img{scale:1.05}
+.tomap span{position:absolute;left:20px;bottom:18px;background:var(--red);font:400 clamp(1.7rem,4.2vw,3.1rem)/1 var(--hand);padding:.3em .5em .2em}
 @media (max-width:820px){.folder .body{grid-template-columns:1fr;gap:18px}.pics{min-height:0;aspect-ratio:1.45;order:-1}.day{padding:13vh 14px 11vh}}
 
 /* the stops between scenes */
