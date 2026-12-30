@@ -534,7 +534,7 @@ window.TRIP = {
     {
      "time": "3:50",
      "title": "Timothy Hill",
-     "note": "Atlantic one side, Caribbean the other. 10 minutes, small pullout",
+     "note": "Must-do photo: two seas at once. There by 3:30? Drive the peninsula too",
      "cost": 0,
      "extra": "",
      "hard": false
