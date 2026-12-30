@@ -171,8 +171,13 @@ window.CREDITS = [
 "by": "Pexels"
 },
 {
-"what": "Frigate Bay beach",
-"url": "https://www.pexels.com/video/29152278/",
+"what": "Timothy Hill",
+"url": "https://www.pexels.com/video/11206353/",
+"by": "Pexels"
+},
+{
+"what": "Peninsula drive",
+"url": "https://www.pexels.com/video/33794729/",
 "by": "Pexels"
 },
 {

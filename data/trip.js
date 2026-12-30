@@ -462,9 +462,9 @@ window.TRIP = {
    "date": "Jan 6",
    "weekday": "Wed",
    "place": "St Kitts",
-   "headline": "Drive yourselves: guided Mount Liamuiga volcano hike, then Frigate Bay",
+   "headline": "Drive yourselves: guided Mount Liamuiga volcano hike, then peninsula roads",
    "cost": 148,
-   "theme": "Mount Liamuiga, Black Rocks, Frigate Bay",
+   "theme": "Mount Liamuiga, Black Rocks, the peninsula",
    "aboard": "5:30",
    "stops": [
     {
@@ -502,7 +502,7 @@ window.TRIP = {
     {
      "time": "12:00",
      "title": "Crater rim",
-     "note": "The view into the volcano. Photos and food",
+     "note": "The view into the volcano. Photos, and eat what you packed",
      "cost": 0,
      "extra": "",
      "hard": false
@@ -510,7 +510,7 @@ window.TRIP = {
     {
      "time": "2:15",
      "title": "Back at the cars",
-     "note": "Later than 2:45? Skip the stops and drive to the port",
+     "note": "After 2:30, skip Black Rocks. After 3:00, straight to the port",
      "cost": 0,
      "extra": "",
      "hard": false
@@ -524,17 +524,25 @@ window.TRIP = {
      "hard": false
     },
     {
-     "time": "3:20",
-     "title": "Frigate Bay beach",
-     "note": "Vibes Beach Bar. Swim, late lunch: seafood",
+     "time": "3:25",
+     "title": "Timothy Hill",
+     "note": "Viewpoint: Atlantic one side, Caribbean the other. Small pullout",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "4:15",
-     "title": "Drive to the port",
-     "note": "About 15 min. Fill the tanks on the way",
+     "time": "3:35",
+     "title": "Peninsula drive",
+     "note": "Hills and sea on both sides. Go south as far as time allows",
+     "cost": 0,
+     "extra": "",
+     "hard": false
+    },
+    {
+     "time": "3:55",
+     "title": "Turn around",
+     "note": "Wherever you are. About 25 min to the port, plus fuel",
      "cost": 0,
      "extra": "",
      "hard": true
