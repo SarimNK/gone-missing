@@ -401,7 +401,7 @@ window.TRIP = {
      "hard": false
     },
     {
-     "time": "11:30",
+     "time": "11:35",
      "title": "Grand Case lunch",
      "note": "Swim, then the lolos. Pork shares the grills: ask. Swap Jeeps",
      "cost": 0,
@@ -409,7 +409,7 @@ window.TRIP = {
      "hard": false
     },
     {
-     "time": "1:00",
+     "time": "1:05",
      "title": "Cupecoy Beach",
      "note": "Limestone cliffs over the sand. Park at Blue Mall, 5 min walk",
      "cost": 0,
@@ -417,7 +417,7 @@ window.TRIP = {
      "hard": false
     },
     {
-     "time": "1:40",
+     "time": "1:45",
      "title": "Maho Beach",
      "note": "Jets land 12–3, arrivals board at Sunset Bar. Jet blast is real",
      "cost": 0,
@@ -449,17 +449,17 @@ window.TRIP = {
      "hard": false
     },
     {
-     "time": "4:30",
+     "time": "4:10",
      "title": "Istanbul Kebab",
-     "note": "Boardwalk. Chicken halal per staff",
+     "note": "Boardwalk. Chicken halal per staff. Leave by 4:35",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "5:15",
+     "time": "5:00",
      "title": "Back at the ship",
-     "note": "Sails 6 PM",
+     "note": "Half an hour before all aboard. Sails 6 PM",
      "cost": 0,
      "extra": "",
      "hard": true
@@ -470,9 +470,9 @@ window.TRIP = {
    "date": "Jan 6",
    "weekday": "Wed",
    "place": "St Kitts",
-   "headline": "Drive yourselves: guided Mount Liamuiga volcano hike, then peninsula roads",
+   "headline": "Drive yourselves: guided Mount Liamuiga volcano hike, then the Atlantic road",
    "cost": 148,
-   "theme": "Mount Liamuiga, Black Rocks, the peninsula",
+   "theme": "Mount Liamuiga, Black Rocks, Timothy Hill",
    "aboard": "5:30",
    "stops": [
     {
@@ -518,47 +518,39 @@ window.TRIP = {
     {
      "time": "2:15",
      "title": "Back at the cars",
-     "note": "After 2:30, skip Black Rocks. After 3:00, straight to the port",
+     "note": "Around the north end of the island next, about 13 km",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "2:35",
+     "time": "2:45",
      "title": "Black Rocks",
-     "note": "Lava cliffs on the Atlantic road. 10-minute photo stop",
+     "note": "Lava cliffs, big waves. 15 minutes for photos, no swimming",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "3:25",
+     "time": "3:50",
      "title": "Timothy Hill",
-     "note": "Viewpoint: Atlantic one side, Caribbean the other. Small pullout",
+     "note": "Atlantic one side, Caribbean the other. 10 minutes, small pullout",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "3:35",
-     "title": "Peninsula drive",
-     "note": "Hills and sea on both sides. Go south as far as time allows",
-     "cost": 0,
-     "extra": "",
-     "hard": false
-    },
-    {
-     "time": "3:55",
-     "title": "Turn around",
-     "note": "Wherever you are. About 25 min to the port, plus fuel",
+     "time": "4:30",
+     "title": "Hand back the cars",
+     "note": "Port Zante. Fill both tanks on the way",
      "cost": 0,
      "extra": "",
      "hard": true
     },
     {
-     "time": "4:40",
-     "title": "Hand back the cars",
-     "note": "Port Zante. Then walk to the ship by 5. Sails 6 PM",
+     "time": "4:50",
+     "title": "Back at the ship",
+     "note": "All aboard about 5:30, sails 6 PM",
      "cost": 0,
      "extra": "",
      "hard": true
@@ -615,7 +607,7 @@ window.TRIP = {
      "hard": false
     },
     {
-     "time": "1:45",
+     "time": "1:30",
      "title": "Taxi to the ship",
      "note": "Taxi stand at the beach. 20–30 min over the hill",
      "cost": 0,
@@ -623,7 +615,7 @@ window.TRIP = {
      "hard": true
     },
     {
-     "time": "2:30",
+     "time": "2:15",
      "title": "Back at the pier",
      "note": "All aboard about 3:00, sails 3:30",
      "cost": 0,

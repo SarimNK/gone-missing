@@ -38,30 +38,30 @@ const STOPS = [
     todo: ["SAX meets you at the cruise port main gate.", "One soft top, one hard top. Four in each.", "Film every scratch and the fuel gauge before you move.", "Ask SAX if cars can cross Sandy Ground bridge.", "!Drive on the right."] },
   { id: "peak", pin: "peak", icon: "peak", title: "Pic Paradis", t: at("Pic Paradis hike", "10:15"), scene: "Pic Paradis hike", next: "d2", view: { d: 23, el: .62, az: -.75 },
     todo: ["The highest point on the island, 424 m.", "Take the steep concrete road most of the way up. Park on the side and don't block it.", "Walk the loop: 1.5 km, about 40 minutes, two viewpoints.", "!Ask SAX first if the Jeeps are allowed up there.", "If they say no: Loterie Farm at the bottom has an hour-long trail, \u20ac10 each."] },
-  { id: "case", pin: "case", icon: "eat", title: "Grand Case", t: at("Grand Case lunch", "11:30"), scene: "Grand Case lunch", next: "d3", via: "18.0625,-63.0934", view: { d: 15, el: .7, az: .5 },
-    todo: ["Swim first. The beach is right behind the restaurants.", "Lunch at the lolos, the beach grills: snapper, johnny cakes.", "Pork shares the grills, so ask first.", "Swap Jeeps here so everyone gets the soft top.", `!Leave by ${clock(at("Cupecoy Beach", "1:00") - .5)}.`] },
-  { id: "cove", pin: "cove", icon: "cliff", title: "Cupecoy Beach", t: at("Cupecoy Beach", "1:00"), scene: "Cupecoy Beach", next: "d3b", view: { d: 7, el: .34, az: -.62 },
+  { id: "case", pin: "case", icon: "eat", title: "Grand Case", t: at("Grand Case lunch", "11:35"), scene: "Grand Case lunch", next: "d3", via: "18.0625,-63.0934", view: { d: 15, el: .7, az: .5 },
+    todo: ["Swim first. The beach is right behind the restaurants.", "Lunch at the lolos, the beach grills: snapper, johnny cakes.", "Pork shares the grills, so ask first.", "Swap Jeeps here so everyone gets the soft top.", `!Leave by ${clock(at("Cupecoy Beach", "1:05") - 35 / 60)}.`] },
+  { id: "cove", pin: "cove", icon: "cliff", title: "Cupecoy Beach", t: at("Cupecoy Beach", "1:05"), scene: "Cupecoy Beach", next: "d3b", view: { d: 7, el: .34, az: -.62 },
     todo: ["Pale limestone cliffs and caves, right over the sand.", "Park at Blue Mall. It's a 5-minute walk, then steps down.", "Swim only if the sea is calm. No lifeguard.", "Parts are clothing-optional, so check what's in your shot.", "If Sandy Ground bridge is shut to cars, take the causeway and come here from the Maho side.", "!The rock is slippery. No climbing or jumping."] },
-  { id: "maho", pin: "maho", icon: "plane", title: "Maho Beach", t: at("Maho Beach", "1:40"), scene: "Maho Beach", next: "d4", view: { d: 13, el: .46, az: -1.0 },
-    todo: ["Jets land right over your heads, mostly 12 to 3.", "Arrival times are on the board at Sunset Bar.", "Stay off the fence when one takes off. The blast throws people.", `!Leave by ${clock(at("Leave Maho", "2:30"))}.`] },
+  { id: "maho", pin: "maho", icon: "plane", title: "Maho Beach", t: at("Maho Beach", "1:45"), scene: "Maho Beach", next: "d4", view: { d: 13, el: .46, az: -1.0 },
+    todo: ["Jets land right over your heads, mostly 12 to 3.", "Arrival times are on the board at Sunset Bar.", "Stay off the fence when one takes off. The blast throws people.", "Running late? Cut this stop short, not Cupecoy.", `!Leave by ${clock(at("Leave Maho", "2:30"))}.`] },
   { id: "return", pin: "port", icon: "jeep", title: "Hand back the Jeeps", t: at("Hand back the Jeeps", "3:30"), next: "walk",
     todo: ["Cross Simpson Bay Bridge before 3:00. When it opens for boats, traffic stops.", "Fill both tanks at SOL, 1 km before the port.", "!Back at the port gate by " + clock(at("Hand back the Jeeps", "3:30")) + "."] },
   { id: "town", pin: "town", icon: "walk", title: "Philipsburg", t: at("Town walk", "3:45"), scene: "Town walk", view: { d: 13, el: .72, az: .15 },
     todo: ["On foot from the port, about 25 minutes along the bay.", "Front Street, the 1793 Courthouse, Old Street, the Boardwalk."] },
-  { id: "kebab", pin: "kebab", icon: "eat", title: "Istanbul Kebab", t: at("Istanbul Kebab", "4:30"), scene: "Istanbul Kebab", next: "back", view: { d: 11, el: .72, az: .15 },
-    todo: ["On the Boardwalk. Staff say the chicken is halal.", "The pin is a rough spot. Look for the sign."] },
-  { id: "ship", pin: "port", icon: "jeep", title: "Back on the ship", t: at("Back at the ship", "5:15"), todo: ["Walk back along the bay.", `!Be on board by ${day?.aboard || "5:30"} PM. The ship sails at 6.`] },
+  { id: "kebab", pin: "kebab", icon: "eat", title: "Istanbul Kebab", t: at("Istanbul Kebab", "4:10"), scene: "Istanbul Kebab", next: "back", view: { d: 11, el: .72, az: .15 },
+    todo: ["On the Boardwalk. Staff say the chicken is halal.", "The pin is a rough spot. Look for the sign.", `!Leave by ${clock(at("Back at the ship", "5:00") - 25 / 60)}.`] },
+  { id: "ship", pin: "port", icon: "jeep", title: "Back on the ship", t: at("Back at the ship", "5:00"), todo: ["Walk back along the bay.", `!Be on board by ${day?.aboard || "5:30"} PM. The ship sails at 6.`] },
 ];
 const S = Object.fromEntries(STOPS.map((s, i) => [s.id, Object.assign(s, { i })]));
 const PINS = { port: { ll: [18.0139, -63.0466], icon: "jeep", name: "Cruise port" }, peak: { leg: "d1", f: 1, icon: "peak", name: "Pic Paradis" }, case: { leg: "d2", f: 1, icon: "eat", name: "Grand Case" }, cove: { leg: "cove", f: 1, icon: "cliff", name: "Cupecoy cliffs" }, maho: { leg: "d3b", f: 1, icon: "plane", name: "Maho Beach" }, town: { leg: "walk", f: .8505, icon: "walk", name: "Philipsburg", left: 0 }, kebab: { leg: "walk", f: 1, icon: "eat", name: "Istanbul Kebab", left: 1 } };
 const LL = { port: "18.0146,-63.0446", peak: "18.0798,-63.0533", case: "18.1031,-63.0555", cove: "18.0514,-63.1351", maho: "18.0390,-63.1202", town: "18.0238,-63.0455", kebab: "18.0232,-63.0480" };
-const DRIVE_START = at("Drive to Pic Paradis", "9:30"), LEAVE = at("Leave Maho", "2:30"), WEST = S.cove.t - .5;
+const DRIVE_START = at("Drive to Pic Paradis", "9:30"), LEAVE = at("Leave Maho", "2:30"), WEST = S.cove.t - 35 / 60;
 /* what happens when: [from, to, seconds on screen, stop or leg, part of the leg] */
 const SEG = [
   { a: S.pickup.t, b: DRIVE_START, s: 2.4, stop: "pickup" }, { a: DRIVE_START, b: S.peak.t, s: 17, leg: "d1", f: [0, 1] },
-  { a: S.peak.t, b: S.case.t - .25, s: 8, stop: "peak", leg: "hike", f: [0, 1], foot: 1 }, { a: S.case.t - .25, b: S.case.t, s: 7, leg: "d2", f: [0, 1] },
+  { a: S.peak.t, b: S.case.t - 1 / 3, s: 8, stop: "peak", leg: "hike", f: [0, 1], foot: 1 }, { a: S.case.t - 1 / 3, b: S.case.t, s: 7, leg: "d2", f: [0, 1] },
   { a: S.case.t, b: WEST, s: 3.4, stop: "case" }, { a: WEST, b: S.cove.t, s: 14, leg: "d3", f: [0, 1] },
-  { a: S.cove.t, b: S.maho.t - .17, s: 6, stop: "cove", leg: "cove", f: [0, 1], foot: 1 }, { a: S.maho.t - .17, b: S.maho.t, s: 4, leg: "d3b", f: [0, 1] },
+  { a: S.cove.t, b: S.maho.t - .25, s: 6, stop: "cove", leg: "cove", f: [0, 1], foot: 1 }, { a: S.maho.t - .25, b: S.maho.t, s: 4, leg: "d3b", f: [0, 1] },
   { a: S.maho.t, b: LEAVE, s: 7, stop: "maho" }, { a: LEAVE, b: S.return.t - .17, s: 15, leg: "d4", f: [0, 1] },
   { a: S.return.t - .17, b: S.town.t, s: 2.6, stop: "return" }, { a: S.town.t, b: S.kebab.t - .15, s: 6, stop: "town", leg: "walk", f: [0, .8505], foot: 1 },
   { a: S.kebab.t - .15, b: S.kebab.t, s: 1.6, leg: "walk", f: [.8505, 1], foot: 1, stop: "town" }, { a: S.kebab.t, b: S.ship.t - .42, s: 2.8, stop: "kebab" },

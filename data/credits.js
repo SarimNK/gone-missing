@@ -181,11 +181,6 @@ window.CREDITS = [
 "by": "Pexels"
 },
 {
-"what": "Peninsula drive",
-"url": "https://www.pexels.com/video/33794729/",
-"by": "Pexels"
-},
-{
 "what": "Taxi to the dive shop",
 "url": "https://pixabay.com/videos/cruise-ship-harbor-port-st-thomas-171679/",
 "by": "LAWJR, Pixabay"

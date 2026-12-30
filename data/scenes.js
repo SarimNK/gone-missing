@@ -41,7 +41,6 @@ window.SCENES = {
   "Jan 6|Crater rim": { clip: "crater", cost: "Covered by the guide fee", spot: "stand", say: "The trees stop. The ground drops. You're looking into a volcano.", watch: ["DL4LC3OBDEg", 463, "Explorcation"] },
   "Jan 6|Black Rocks": { clip: "blackrocks", spot: "stand", say: "Old lava, black as tar, with the Atlantic hitting it.", watch: ["HiJHYYm2Dyo", 138, "Manfromrock TV"] },
   "Jan 6|Timothy Hill": { clip: "timothy", spot: "stand", say: "Two seas in one frame. Rough Atlantic on one side, calm Caribbean on the other.", watch: ["2atQcFewiKY", 8, "IrixGuy's Adventure Channel"] },
-  "Jan 6|Peninsula drive": { clip: "peninsula", tall: 1, spot: "stand", say: "Windows down, hills rolling past, water on both sides.", watch: ["S0Pi0BehfRw", 125, "Althea"] },
 
   "Jan 7|Taxi to the dive shop": { clip: "taxi", spot: "area", say: "First ones off the ship. The island is still waking up.", watch: ["2Ov478lU_Mo", 118, "SulkierLeader6", "an open-air taxi ride"] },
   "Jan 7|Scuba dive": { clip: "scuba", spot: "stand", say: "First breath underwater. Then the reef. Then, with luck, a turtle.", watch: ["i_2qPeNjEkk", 300, "Triton's Realm"] },
