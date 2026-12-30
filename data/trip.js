@@ -363,9 +363,9 @@ window.TRIP = {
    "date": "Jan 5",
    "weekday": "Tue",
    "place": "St Maarten",
-   "headline": "Drive your own Jeeps: Pic Paradis hike, Maho jets, then Philipsburg on foot",
+   "headline": "Drive your own Jeeps: Pic Paradis hike, Cupecoy cliffs, Maho jets",
    "cost": 84,
-   "theme": "Pic Paradis, Grand Case, Maho, Philipsburg",
+   "theme": "Pic Paradis, Grand Case, Cupecoy, Maho",
    "aboard": "5:30",
    "stops": [
     {
@@ -387,7 +387,7 @@ window.TRIP = {
     {
      "time": "9:30",
      "title": "Drive to Pic Paradis",
-     "note": "Drive on the RIGHT. Film the soft top, swap Jeeps halfway",
+     "note": "Drive on the RIGHT. Up the east side, past Orient Bay",
      "cost": 0,
      "extra": "",
      "hard": false
@@ -395,21 +395,29 @@ window.TRIP = {
     {
      "time": "10:15",
      "title": "Pic Paradis hike",
-     "note": "Steep forest trail to two viewpoints. Ask SAX if the upper road is OK",
+     "note": "Steep loop, two viewpoints. Ask SAX if the upper road is OK",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "12:00",
+     "time": "11:30",
      "title": "Grand Case lunch",
-     "note": "Lolos: snapper, johnny cakes. Pork shares the grills: ask",
+     "note": "Swim, then the lolos. Pork shares the grills: ask. Swap Jeeps",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
-     "time": "1:15",
+     "time": "1:00",
+     "title": "Cupecoy Beach",
+     "note": "Limestone cliffs over the sand. Park at Blue Mall, 5 min walk",
+     "cost": 0,
+     "extra": "",
+     "hard": false
+    },
+    {
+     "time": "1:40",
      "title": "Maho Beach",
      "note": "Jets land 12–3, arrivals board at Sunset Bar. Jet blast is real",
      "cost": 0,

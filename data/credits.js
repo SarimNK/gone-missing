@@ -136,6 +136,11 @@ window.CREDITS = [
 "by": "Pexels"
 },
 {
+"what": "Cupecoy Beach",
+"url": "https://www.pexels.com/video/8517878/",
+"by": "Pexels"
+},
+{
 "what": "Maho Beach",
 "url": "https://commons.wikimedia.org/wiki/File:20190210_St_Maarten_airport_-_Maho_Beach_JET_LANDING_VIDEO_IMG_3111.webm",
 "by": "RCraig09, Wikimedia Commons, CC BY-SA 4.0 (trimmed, cropped and sped up; our cut carries the same licence)"

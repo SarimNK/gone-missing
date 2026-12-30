@@ -23,6 +23,7 @@ const ICON = {
   walk: "M13 2.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10.500 7.500 14 8l1.500 3 3 1-.6 1.700-3.700-1.200-.7-1.200-.7 3 2.700 2.700V22H13.700v-4.300l-3-2.700-1 3.300L6.500 22 5 20.700l2.900-3.300L9.300 10l-1.500.9V14H6V9.900z",
   fuel: "M5 3h8v8h1.500c1 0 1.500.7 1.500 1.500V17a1 1 0 0 0 2 0V9.500l-2.500-2.300 1.100-1.300L20 9v8a2.700 2.700 0 0 1-5.500 0v-4.300H13V21H5zM7 5v4h4V5z",
   gate: "M3 8h18v2.500h-2V19h-2.500v-5a4.500 4.500 0 0 0-9 0v5H5v-8.500H3z",
+  cliff: "M2 3.500h9.500l-1 3.500 1.600 3-1.100 3 1.500 3.500H2zM13.800 14c1.200-1 2.500-1 3.900 0s2.700 1 4.300 0v2.200c-1.700 1.100-3 1.100-4.300 0s-2.600-1.100-3.900 0zM2 18.300h20v2.200H2z",
   eye: "M12 6c5 0 8.500 4 10 6-1.500 2-5 6-10 6S3.500 14 2 12c1.500-2 5-6 10-6zm0 2.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z",
 };
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${ICON[k]}"/></svg>`;
@@ -30,16 +31,18 @@ const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="e
 /* leg: km and minutes with an empty road (OSRM). The plan leaves more time than that on purpose. */
 const LEG = {
   d1: { km: "19 km", min: 26, name: "Up the east coast" }, d2: { km: "5.7 km", min: 9, name: "Down to the sea" },
-  d3: { km: "13 km", min: 15, name: "Marigot, then the lagoon" }, d4: { km: "15 km", min: 19, name: "South coast to the port" },
+  d3: { km: "14 km", min: 18, name: "Marigot, then the west coast" }, d3b: { km: "2.5 km", min: 3, name: "Around the runway" }, d4: { km: "15 km", min: 19, name: "South coast to the port" },
 };
 const STOPS = [
   { id: "pickup", pin: "port", icon: "jeep", title: "Pick up the Jeeps", t: at("Pick up the Jeeps", "9:00"), scene: "Drive to Pic Paradis", next: "d1", via: "18.0880,-63.0240",
-    todo: ["SAX meets you at the cruise port main gate.", "One soft top, one hard top. Four in each.", "Film every scratch and the fuel gauge before you move.", "!Drive on the right."] },
+    todo: ["SAX meets you at the cruise port main gate.", "One soft top, one hard top. Four in each.", "Film every scratch and the fuel gauge before you move.", "Ask SAX if cars can cross Sandy Ground bridge.", "!Drive on the right."] },
   { id: "peak", pin: "peak", icon: "peak", title: "Pic Paradis", t: at("Pic Paradis hike", "10:15"), scene: "Pic Paradis hike", next: "d2", view: { d: 23, el: .62, az: -.75 },
     todo: ["The highest point on the island, 424 m.", "Take the steep concrete road most of the way up. Park on the side and don't block it.", "Walk the loop: 1.5 km, about 40 minutes, two viewpoints.", "!Ask SAX first if the Jeeps are allowed up there.", "If they say no: Loterie Farm at the bottom has an hour-long trail, \u20ac10 each."] },
-  { id: "case", pin: "case", icon: "eat", title: "Grand Case", t: at("Grand Case lunch", "12:00"), scene: "Grand Case lunch", next: "d3", view: { d: 15, el: .7, az: .5 },
-    todo: ["Lunch at the lolos, the beach grills: snapper, johnny cakes.", "Pork shares the grills, so ask first.", "Swap Jeeps here so everyone gets the soft top."] },
-  { id: "maho", pin: "maho", icon: "plane", title: "Maho Beach", t: at("Maho Beach", "1:15"), scene: "Maho Beach", next: "d4", view: { d: 13, el: .46, az: -1.0 },
+  { id: "case", pin: "case", icon: "eat", title: "Grand Case", t: at("Grand Case lunch", "11:30"), scene: "Grand Case lunch", next: "d3", via: "18.0625,-63.0934", view: { d: 15, el: .7, az: .5 },
+    todo: ["Swim first. The beach is right behind the restaurants.", "Lunch at the lolos, the beach grills: snapper, johnny cakes.", "Pork shares the grills, so ask first.", "Swap Jeeps here so everyone gets the soft top.", `!Leave by ${clock(at("Cupecoy Beach", "1:00") - .5)}.`] },
+  { id: "cove", pin: "cove", icon: "cliff", title: "Cupecoy Beach", t: at("Cupecoy Beach", "1:00"), scene: "Cupecoy Beach", next: "d3b", view: { d: 7, el: .34, az: -.62 },
+    todo: ["Pale limestone cliffs and caves, right over the sand.", "Park at Blue Mall. It's a 5-minute walk, then steps down.", "Swim only if the sea is calm. No lifeguard.", "Parts are clothing-optional, so check what's in your shot.", "If Sandy Ground bridge is shut to cars, take the causeway and come here from the Maho side.", "!The rock is slippery. No climbing or jumping."] },
+  { id: "maho", pin: "maho", icon: "plane", title: "Maho Beach", t: at("Maho Beach", "1:40"), scene: "Maho Beach", next: "d4", view: { d: 13, el: .46, az: -1.0 },
     todo: ["Jets land right over your heads, mostly 12 to 3.", "Arrival times are on the board at Sunset Bar.", "Stay off the fence when one takes off. The blast throws people.", `!Leave by ${clock(at("Leave Maho", "2:30"))}.`] },
   { id: "return", pin: "port", icon: "jeep", title: "Hand back the Jeeps", t: at("Hand back the Jeeps", "3:30"), next: "walk",
     todo: ["Cross Simpson Bay Bridge before 3:00. When it opens for boats, traffic stops.", "Fill both tanks at SOL, 1 km before the port.", "!Back at the port gate by " + clock(at("Hand back the Jeeps", "3:30")) + "."] },
@@ -50,14 +53,15 @@ const STOPS = [
   { id: "ship", pin: "port", icon: "jeep", title: "Back on the ship", t: at("Back at the ship", "5:15"), todo: ["Walk back along the bay.", `!Be on board by ${day?.aboard || "5:30"} PM. The ship sails at 6.`] },
 ];
 const S = Object.fromEntries(STOPS.map((s, i) => [s.id, Object.assign(s, { i })]));
-const PINS = { port: { ll: [18.0139, -63.0466], icon: "jeep", name: "Cruise port" }, peak: { leg: "d1", f: 1, icon: "peak", name: "Pic Paradis" }, case: { leg: "d2", f: 1, icon: "eat", name: "Grand Case" }, maho: { leg: "d3", f: 1, icon: "plane", name: "Maho Beach" }, town: { leg: "walk", f: .8505, icon: "walk", name: "Philipsburg", left: 0 }, kebab: { leg: "walk", f: 1, icon: "eat", name: "Istanbul Kebab", left: 1 } };
-const LL = { port: "18.0146,-63.0446", peak: "18.0798,-63.0533", case: "18.1031,-63.0555", maho: "18.0390,-63.1202", town: "18.0238,-63.0455", kebab: "18.0232,-63.0480" };
-const DRIVE_START = at("Drive to Pic Paradis", "9:30"), LEAVE = at("Leave Maho", "2:30");
+const PINS = { port: { ll: [18.0139, -63.0466], icon: "jeep", name: "Cruise port" }, peak: { leg: "d1", f: 1, icon: "peak", name: "Pic Paradis" }, case: { leg: "d2", f: 1, icon: "eat", name: "Grand Case" }, cove: { leg: "cove", f: 1, icon: "cliff", name: "Cupecoy cliffs" }, maho: { leg: "d3b", f: 1, icon: "plane", name: "Maho Beach" }, town: { leg: "walk", f: .8505, icon: "walk", name: "Philipsburg", left: 0 }, kebab: { leg: "walk", f: 1, icon: "eat", name: "Istanbul Kebab", left: 1 } };
+const LL = { port: "18.0146,-63.0446", peak: "18.0798,-63.0533", case: "18.1031,-63.0555", cove: "18.0514,-63.1351", maho: "18.0390,-63.1202", town: "18.0238,-63.0455", kebab: "18.0232,-63.0480" };
+const DRIVE_START = at("Drive to Pic Paradis", "9:30"), LEAVE = at("Leave Maho", "2:30"), WEST = S.cove.t - .5;
 /* what happens when: [from, to, seconds on screen, stop or leg, part of the leg] */
 const SEG = [
   { a: S.pickup.t, b: DRIVE_START, s: 2.4, stop: "pickup" }, { a: DRIVE_START, b: S.peak.t, s: 17, leg: "d1", f: [0, 1] },
   { a: S.peak.t, b: S.case.t - .25, s: 8, stop: "peak", leg: "hike", f: [0, 1], foot: 1 }, { a: S.case.t - .25, b: S.case.t, s: 7, leg: "d2", f: [0, 1] },
-  { a: S.case.t, b: S.maho.t - .42, s: 3.4, stop: "case" }, { a: S.maho.t - .42, b: S.maho.t, s: 13, leg: "d3", f: [0, 1] },
+  { a: S.case.t, b: WEST, s: 3.4, stop: "case" }, { a: WEST, b: S.cove.t, s: 14, leg: "d3", f: [0, 1] },
+  { a: S.cove.t, b: S.maho.t - .17, s: 6, stop: "cove", leg: "cove", f: [0, 1], foot: 1 }, { a: S.maho.t - .17, b: S.maho.t, s: 4, leg: "d3b", f: [0, 1] },
   { a: S.maho.t, b: LEAVE, s: 7, stop: "maho" }, { a: LEAVE, b: S.return.t - .17, s: 15, leg: "d4", f: [0, 1] },
   { a: S.return.t - .17, b: S.town.t, s: 2.6, stop: "return" }, { a: S.town.t, b: S.kebab.t - .15, s: 6, stop: "town", leg: "walk", f: [0, .8505], foot: 1 },
   { a: S.kebab.t - .15, b: S.kebab.t, s: 1.6, leg: "walk", f: [.8505, 1], foot: 1, stop: "town" }, { a: S.kebab.t, b: S.ship.t - .42, s: 2.8, stop: "kebab" },
@@ -68,10 +72,10 @@ const T0 = SEG[0].a, T1 = SEG[SEG.length - 1].b;
 /* ---------- words on the page ---------- */
 const panel = $("#panel"), LABEL = { exact: "Exact spot", area: "Same area", stand: "Re-enactment" };
 const legLine = k => LEG[k] ? `${LEG[k].km}, ${LEG[k].min} min on an empty road` : k === "walk" ? "2 km on foot" : k === "back" ? "2 km on foot" : "";
-const loopLink = `https://www.google.com/maps/dir/?api=1&origin=${LL.port}&destination=${LL.port}&waypoints=${encodeURIComponent([LL.peak, LL.case, LL.maho].join("|"))}&travelmode=driving`;
+const loopLink = `https://www.google.com/maps/dir/?api=1&origin=${LL.port}&destination=${LL.port}&waypoints=${encodeURIComponent([LL.peak, LL.case, S.case.via, LL.cove, LL.maho].join("|"))}&travelmode=driving`;
 function showList() {
   panel.className = "";
-  panel.innerHTML = `<div class="sum"><b>One loop, two Jeeps</b><p>53 km around the whole island. You cross into France and back.</p></div><ol class="list">${STOPS.map(s => `<li><button type="button" data-go="${s.i}"><time>${clock(s.t)}</time><span class="n">${esc(s.title)}</span></button>${s.next ? `<p class="g${LEG[s.next] ? "" : " foot"}">${legLine(s.next)}</p>` : ""}</li>`).join("")}</ol><div class="act"><a class="btn" href="${esc(loopLink)}" target="_blank" rel="noopener noreferrer">Open the drive in Google Maps</a></div><p class="src">Map data \u00a9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Imagery: <a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX, contains modified Copernicus Sentinel data 2016, CC BY 4.0, colours edited. Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Terrain Tiles</a>. Maho clip: RCraig09, CC BY-SA 4.0.</p>`;
+  panel.innerHTML = `<div class="sum"><b>One loop, two Jeeps</b><p>57 km around the whole island. You cross into France and back.</p></div><ol class="list">${STOPS.map(s => `<li><button type="button" data-go="${s.i}"><time>${clock(s.t)}</time><span class="n">${esc(s.title)}</span></button>${s.next ? `<p class="g${LEG[s.next] ? "" : " foot"}">${legLine(s.next)}</p>` : ""}</li>`).join("")}</ol><div class="act"><a class="btn" href="${esc(loopLink)}" target="_blank" rel="noopener noreferrer">Open the drive in Google Maps</a></div><p class="src">Map data \u00a9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Imagery: <a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX, contains modified Copernicus Sentinel data 2016, CC BY 4.0, colours edited. Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Terrain Tiles</a>. Maho clip: RCraig09, CC BY-SA 4.0.</p>`;
   panel.scrollTop = 0;
 }
 function showStop(i) {
@@ -165,6 +169,13 @@ function start([M, hb, bb, tb, land, field, rb]) {
   const mx = new T.Matrix4(), q = new T.Quaternion(), P = new T.Vector3(), K = new T.Vector3(), UP = new T.Vector3(0, 1, 0), col = new T.Color();
   let seed = 9; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
+  /* the Cupecoy cliffs: a pale rock wall along the real shoreline, hollowed out at the bottom */
+  { const C = M.cliff, n = C.length / 4, v = [], c = [], ix = [], rows = [[.28, 0, "#7d5a30"], [.33, .12, "#a87a3f"], [.17, .19, "#f0cd88"], [.2, .31, "#e0ae5e"], [.16, .42, "#f8e2ac"], [.21, .46, "#fff3d2"], [.62, 0, "#7f8a4c"]];
+    for (let i = 0; i < n; i++) { const [x, z, a, b] = C.slice(i * 4, i * 4 + 4), end = Math.min(1, i / 5, (n - 1 - i) / 5), tall = (.9 + .12 * Math.sin(i * .61) + rnd() * .12) * end, jag = (rnd() - .5) * .08 + Math.sin(i * .5) * .03, cave = Math.max(0, Math.sin(i * .74)) * .12;
+      rows.forEach(([o, y, k], j) => { const d = o + jag * (j < 6) + (j < 2 ? cave : 0), px = x + a * d, pz = z + b * d; v.push(px, j < 6 ? .02 + y * tall : H(px, pz) + .015, pz); col.set(k).multiplyScalar(.93 + rnd() * .1); c.push(col.r, col.g, col.b); }); }
+    const w = rows.length; for (let i = 0; i < n - 1; i++) for (let j = 0; j < w - 1; j++) { const k = i * w + j; ix.push(k, k + w, k + 1, k + 1, k + w, k + w + 1); }
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(v, 3)); g.setAttribute("color", new T.Float32BufferAttribute(c, 3)); g.setIndex(ix); g.computeVertexNormals(); scene.add(new T.Mesh(g, lit({ vertexColors: true, flatShading: true, side: T.DoubleSide, emissive: 0x33240f }))); }
+
   /* buildings: real footprints, nearest the route first */
   const near = new T.Group(), wood = new T.Group(); scene.add(near, wood);
   { const dv = new DataView(bb), n = Math.min(bb.byteLength / 8, small ? 9000 : 32000), mesh = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1).translate(0, .5, 0), lit(), n), tint = ["#f3efe6", "#e9dfcb", "#f7f4ee", "#d98f6c", "#c9c6bd", "#efe3b8", "#e8b9a4", "#b9d8d2"];
@@ -188,7 +199,7 @@ function start([M, hb, bb, tb, land, field, rb]) {
   const lineMats = [], mat = o => { const m = new T.LineMaterial({ transparent: true, depthWrite: false, ...o }); lineMats.push(m); return m; };
   const legs = {};
   M.legs.forEach(l => {
-    const foot = l.id === "hike" || l.id === "walk", n = l.p.length / 2, xyz = [], L = { n, m: l.m, p: l.p, foot };
+    const foot = ["hike", "walk", "cove"].includes(l.id), n = l.p.length / 2, xyz = [], L = { n, m: l.m, p: l.p, foot };
     for (let i = 0; i < n; i++) xyz.push(l.p[i * 2], H(l.p[i * 2], l.p[i * 2 + 1]) + (foot ? .07 : .13), l.p[i * 2 + 1]);
     const geo = new T.LineGeometry().setPositions(xyz), add = (o, order) => { const g = o.own ? new T.LineGeometry().setPositions(xyz) : geo; delete o.own; const line = new T.Line2(g, mat(o)); line.renderOrder = order; line.computeLineDistances(); scene.add(line); return line; };
     if (foot) { L.case = add({ color: 0x0a1a22, linewidth: 6, opacity: .55 }, 1); L.base = add({ color: 0xffffff, linewidth: 3.4, dashed: true, dashSize: .16, gapSize: .13 }, 2); }
@@ -227,11 +238,11 @@ function start([M, hb, bb, tb, land, field, rb]) {
   const mark = (cls, tag, html, x, z, up, rank, r) => { const el = document.createElement(tag); el.className = cls; el.innerHTML = html; holder.append(el); const m = { el, x, z, y: H(x, z) + up, rank, ...r }; marks.push(m); return m; };
   const legAt = (id, f) => { const a = along(id, f); return [a.x, a.z]; };
   Object.entries(PINS).forEach(([k, p]) => { const [x, z] = p.ll ? W(...p.ll) : legAt(p.leg, p.f), times = STOPS.filter(v => v.pin === k); p.x = x; p.z = z;
-    const m = mark("pin" + (p.left ? " left" : "") + (k === "port" ? " low" : ""), "button", `<span class="s"></span><span class="d">${svg(p.icon)}</span><span class="l"><time>${times.map(v => clock(v.t).replace(/ [AP]M/, "")).join(", ")}</time>${p.name}</span>`, x, z, .05, 0, { pin: k }); m.el.type = "button"; p.m = m;
+    const m = mark("pin" + (p.left ? " left" : "") + (k === "port" ? " low" : k === "cove" ? " high" : ""), "button", `<span class="s"></span><span class="d">${svg(p.icon)}</span><span class="l"><time>${times.map(v => clock(v.t).replace(/ [AP]M/, "")).join(", ")}</time>${p.name}</span>`, x, z, .05, 0, { pin: k }); m.el.type = "button"; p.m = m;
     m.el.onclick = () => { const all = times.map(v => v.i), n = all.find(i => i > cur); go(cur >= 0 && all.includes(cur) && all.length > 1 ? (n ?? all[0]) : all.find(i => i >= cur) ?? all[0]); }; });
   const road = (icon, name, id, f) => { const [x, z] = legAt(id, f); mark("road", "div", `<i>${svg(icon)}</i><span>${name}</span>`, x, z, .1, 1, { max: 140 }); };
-  road("gate", "Simpson Bay Bridge", "d4", M.marks.bridge); road("fuel", "Last fuel", "d4", M.marks.fuel); road("gate", "Causeway Bridge", "d3", M.marks.causeway); road("eye", "Orient Bay", "d1", M.marks.orient);
-  [["Marigot", 18.0685, -63.0845, 230], ["Cole Bay", 18.0335, -63.0815, 90], ["Simpson Bay", 18.0318, -63.1035, 110], ["Airport", 18.0408, -63.1095, 80], ["Quartier d'Orl\u00e9ans", 18.0695, -63.0335, 100], ["Loterie Farm", 18.0780, -63.0612, 60], ["Front Street", 18.0243, -63.0505, 32], ["Courthouse", 18.0241, -63.0457, 20], ["Great Salt Pond", 18.0300, -63.0520, 90], ["Simpson Bay Lagoon", 18.0540, -63.1010, 200], ["Great Bay", 18.0185, -63.0530, 90]].forEach(([n, a, b, max]) => { const [x, z] = W(a, b); mark("town", "div", `<span>${n}</span>`, x, z, .1, 2, { max }); });
+  road("gate", "Simpson Bay Bridge", "d4", M.marks.bridge); road("fuel", "Last fuel", "d4", M.marks.fuel); road("gate", "Sandy Ground Bridge", "d3", M.marks.sandy); road("eye", "Orient Bay", "d1", M.marks.orient);
+  [["Marigot", 18.0685, -63.0845, 230], ["Cole Bay", 18.0335, -63.0815, 90], ["Simpson Bay", 18.0318, -63.1035, 110], ["Airport", 18.0408, -63.1095, 80], ["Quartier d'Orl\u00e9ans", 18.0695, -63.0335, 100], ["Baie Nettle", 18.0655, -63.1080, 110], ["Mullet Bay", 18.0440, -63.1262, 60], ["Loterie Farm", 18.0780, -63.0612, 60], ["Front Street", 18.0243, -63.0505, 32], ["Courthouse", 18.0241, -63.0457, 20], ["Great Salt Pond", 18.0300, -63.0520, 90], ["Simpson Bay Lagoon", 18.0540, -63.1010, 200], ["Great Bay", 18.0185, -63.0530, 90]].forEach(([n, a, b, max]) => { const [x, z] = W(a, b); mark("town", "div", `<span>${n}</span>`, x, z, .1, 2, { max }); });
   { let [x, z] = W(18.0725, -63.0415); mark("side", "div", `<span>Saint-Martin<small>French side, euros</small></span>`, x, z, 1, 1.5, { min: 95 }); [x, z] = W(18.0475, -63.0545); mark("side", "div", `<span>Sint Maarten<small>Dutch side, dollars</small></span>`, x, z, 1, 1.5, { min: 95 }); }
 
   /* ---------- camera ---------- */
@@ -244,7 +255,7 @@ function start([M, hb, bb, tb, land, field, rb]) {
   const place = (x, y, z, d, el, az) => { ctl.target.set(x, y, z); cam.position.set(x + d * Math.cos(el) * Math.sin(az), y + d * Math.sin(el), z + d * Math.cos(el) * Math.cos(az)); };
   const now3 = () => { const v = cam.position.clone().sub(ctl.target), d = v.length(); return { x: ctl.target.x, y: ctl.target.y, z: ctl.target.z, d, el: Math.asin(clamp(v.y / d, -1, 1)), az: Math.atan2(v.x, v.z) }; };
   const flyTo = (to, ms = 1500) => { const a = now3(), b = { y: Math.max(0, H(to.x, to.z)), ...to }; if (top) { b.el = 1.565; b.az = 0; } while (b.az - a.az > Math.PI) b.az -= 2 * Math.PI; while (b.az - a.az < -Math.PI) b.az += 2 * Math.PI; if (calm) { place(b.x, b.y, b.z, b.d, b.el, b.az); fly = null; return; } fly = { a, b, t: 0, ms, hop: Math.min(1, Math.hypot(a.x - b.x, a.z - b.z) / 90) }; };
-  const wholeView = () => { const [r, b] = off(), w = (vw - r) / vh * .92, h = (vh - b - 60) / vh, t = Math.tan(18 * Math.PI / 180); return { x: -1, z: phone() ? 0 : top ? 5 : 9, y: 0, d: clamp(Math.max(58 / (t * w), (top ? 63 : 50) / (t * h)), 120, 500), el: phone() ? 1.12 : 1.02, az: -.12 }; };
+  const wholeView = () => { const [r, b] = off(), w = (vw - r) / vh * .92, h = (vh - b - 60) / vh, t = Math.tan(18 * Math.PI / 180); return { x: -7, z: phone() ? 0 : top ? 5 : 9, y: 0, d: clamp(Math.max(65 / (t * w), (top ? 63 : 50) / (t * h)), 120, 500), el: phone() ? 1.12 : 1.02, az: -.12 }; };
   ctl.addEventListener("start", () => { fly = null; follow = false; });
   ctl.addEventListener("change", () => { ctl.target.x = clamp(ctl.target.x, -95, 95); ctl.target.z = clamp(ctl.target.z, -75, 80); });
 
@@ -252,12 +263,12 @@ function start([M, hb, bb, tb, land, field, rb]) {
   let t = T0, mode = "look", playing = false, cur = -1, seg = SEG[0], heading = 0, said = "";
   const toast = $("#toast"), say = (txt, hot) => { const k = txt || ""; if (k === said) return; said = k; toast.classList.toggle("on", !!k); toast.classList.toggle("hot", !!hot); if (k) toast.textContent = k; };
   const CALLS = { d1: [[0, "To Pic Paradis: 19 km up the east coast"], [.18, "Drive on the right", 1], [M.marks.b1[0] - .015, "You're in France now. No border check"], [M.marks.orient - .06, "Orient Bay on your right"], [.72, ""], [.88, "The steep part. First gear, no stopping", 1]], d2: [[0, "To Grand Case: back down, 5.7 km"], [.8, ""]],
-    d3: [[0, "To Maho: 13 km around the lagoon"], [M.marks.marigot - .06, "Marigot, the French capital"], [M.marks.b3[0] - .04, "Over the causeway, back to the Dutch side"], [.85, ""]], d4: [[0, "To the port: 15 km, leave an hour"], [M.marks.bridge - .1, "Simpson Bay Bridge: cross before 3:00", 1], [M.marks.bridge + .08, "Stop-and-go traffic from here"], [M.marks.fuel - .12, "Fill both tanks at SOL", 1], [.985, ""]] };
+    d3: [[0, "To Cupecoy: 14 km down the west coast"], [M.marks.marigot - .06, "Marigot, the French capital"], [M.marks.sandy - .035, "Sandy Ground bridge"], [M.marks.sandy + .05, "Sea on one side, lagoon on the other"], [.8, ""], [M.marks.b3[0] - .02, "Back on the Dutch side"]], d3b: [[0, "To Maho: 2.5 km around the runway"], [.85, ""]], d4: [[0, "To the port: 15 km, leave an hour"], [M.marks.bridge - .1, "Simpson Bay Bridge: cross before 3:00", 1], [M.marks.bridge + .08, "Stop-and-go traffic from here"], [M.marks.fuel - .12, "Fill both tanks at SOL", 1], [.985, ""]] };
   const pinOn = k => Object.entries(PINS).forEach(([n, p]) => p.m.el.classList.toggle("on", n === k));
   const legLook = active => Object.entries(legs).forEach(([k, L]) => { const drive = mode === "drive"; if (L.foot) { L.base.material.opacity = 1; return; }
     const dim = !drive && active && active !== k; L.base.material.color.set(drive ? 0xffffff : 0xffc629); L.base.material.opacity = drive ? .5 : dim ? .4 : 1; L.base.material.linewidth = drive ? 3 : 5; L.case.material.opacity = dim ? .35 : .7; L.flow.visible = !drive && !dim; L.go.visible = drive; });
   const rail = v => clamp((v - T0) / (T1 - T0));
-  $("#track").innerHTML = SEG.filter(v => v.leg).map(v => `<i class="${v.foot ? "foot" : ""}" style="left:${rail(v.a) * 100}%;width:${(rail(v.b) - rail(v.a)) * 100}%"></i>`).join("") + `<u></u>` + STOPS.map(v => `<b style="left:${rail(v.t) * 100}%"></b>`).join("") + ["pickup", "peak", "case", "maho", "return", "kebab", "ship"].map((k, i, a) => `<span class="${i === a.length - 1 ? "end" : ""}" style="left:${rail(S[k].t) * 100}%">${{ pickup: "Port", peak: "Pic Paradis", case: "Grand Case", maho: "Maho", return: "Port", kebab: "Kebab", ship: "Ship" }[k]}</span>`).join("");
+  $("#track").innerHTML = SEG.filter(v => v.leg).map(v => `<i class="${v.foot ? "foot" : ""}" style="left:${rail(v.a) * 100}%;width:${(rail(v.b) - rail(v.a)) * 100}%"></i>`).join("") + `<u></u>` + STOPS.map(v => `<b style="left:${rail(v.t) * 100}%"></b>`).join("") + ["pickup", "peak", "case", "cove", "maho", "return", "kebab", "ship"].map((k, i, a) => `<span class="${i === a.length - 1 ? "end" : ""}" style="left:${rail(S[k].t) * 100}%">${{ pickup: "Port", peak: "Pic Paradis", case: "Grand Case", cove: "Cupecoy", maho: "Maho", return: "Port", kebab: "Kebab", ship: "Ship" }[k]}</span>`).join("");
   const bar = $("#track u"), scrub = $("#scrub"), out = $("#clock");
 
   function setTime(v, quiet) {
@@ -265,7 +276,7 @@ function start([M, hb, bb, tb, land, field, rb]) {
     const f = clamp((t - seg.a) / (seg.b - seg.a)), r = rail(t); scrub.value = Math.round(r * 1000); scrub.setAttribute("aria-valuetext", clock(t)); bar.style.width = r * 100 + "%"; out.textContent = clock(Math.floor(t * 60 + .01) / 60);
     const lf = seg.leg ? mix(seg.f[0], seg.f[1], seg.foot || !seg.leg ? f : clamp(f * 1.0)) : 0;
     let spot; // where the Jeeps are
-    if (seg.leg && !seg.foot) spot = [seg.leg, lf]; else if (t < S.peak.t) spot = ["d1", 0]; else if (t < S.case.t) spot = ["d1", 1]; else if (t < S.maho.t) spot = ["d2", 1]; else if (t < S.return.t - .2) spot = ["d3", 1]; else spot = ["d4", 1];
+    if (seg.leg && !seg.foot) spot = [seg.leg, lf]; else if (t < S.peak.t) spot = ["d1", 0]; else if (t < S.case.t) spot = ["d1", 1]; else if (t < S.cove.t) spot = ["d2", 1]; else if (t < S.maho.t) spot = ["d3", 1]; else if (t < S.return.t - .2) spot = ["d3b", 1]; else spot = ["d4", 1];
     state.jeep = spot; state.gone = t >= S.town.t; state.walk = seg.foot ? [seg.leg, lf, seg.f[1] < seg.f[0]] : null;
     Object.entries(legs).forEach(([k, L]) => { if (L.foot) return; const g = SEG.find(x => x.leg === k), p = clamp((t - g.a) / (g.b - g.a)); L.go.geometry.instanceCount = Math.round(p * (L.n - 1)); });
     if (mode === "drive" && !quiet) {
@@ -299,7 +310,7 @@ function start([M, hb, bb, tb, land, field, rb]) {
     const hit = (b, pad = 3) => boxes.some(o => b[0] < o[2] + pad && b[2] > o[0] - pad && b[1] < o[3] + 2 && b[3] > o[1] - 2), size = m => { const l = m.el.querySelector(".l,span:last-of-type"); m.w ||= l.offsetWidth; m.h ||= l.offsetHeight; };
     const pins = marks.filter(m => m.pin), sits = m => [m.sx - 20, m.sy - 52, m.sx + 20, m.sy - 8];
     pins.forEach(m => { size(m); m.el.classList.toggle("off", !m.ok); m.el.tabIndex = m.ok ? 0 : -1; });
-    pins.forEach(m => { if (!m.ok) return; const low = m.pin === "port" ? 15 : 0, y0 = m.sy - 47 + low, spot = side => side ? [m.sx - 27 - m.w, y0, m.sx - 22, y0 + m.h] : [m.sx + 22, y0, m.sx + 27 + m.w, y0 + m.h], free = b => b[0] > 4 && b[2] < vw - 4 && !hit(b, 0) && !pins.some(o => o !== m && o.ok && b[0] < o.sx + 19 && b[2] > o.sx - 19 && b[1] < o.sy - 10 && b[3] > o.sy - 50);
+    pins.forEach(m => { if (!m.ok) return; const low = m.pin === "port" ? 15 : m.pin === "cove" ? -17 : 0, y0 = m.sy - 47 + low, spot = side => side ? [m.sx - 27 - m.w, y0, m.sx - 22, y0 + m.h] : [m.sx + 22, y0, m.sx + 27 + m.w, y0 + m.h], free = b => b[0] > 4 && b[2] < vw - 4 && !hit(b, 0) && !pins.some(o => o !== m && o.ok && b[0] < o.sx + 19 && b[2] > o.sx - 19 && b[1] < o.sy - 10 && b[3] > o.sy - 50);
       const first = PINS[m.pin].left ? 1 : 0, side = [m.side ?? first, 1 - (m.side ?? first)].find(k => free(spot(k))); m.el.classList.toggle("bare", side === undefined); if (side !== undefined) { m.side = side; m.el.classList.toggle("left", !!side); boxes.push(spot(side)); } });
     pins.forEach(m => m.ok && boxes.push(sits(m)));
     marks.forEach(m => { if (m.pin) return; let show = m.ok && !(m.max && dist > m.max) && !(m.min && dist < m.min); if (show) { size(m);
@@ -325,7 +336,7 @@ function start([M, hb, bb, tb, land, field, rb]) {
     else if (mode === "drive" && follow && !calm) {
       const a = state.walk ? along(state.walk[0], state.walk[1]) : along(...state.jeep), foot = !!state.walk, still = !seg.leg; if (!aim.set) { Object.assign(aim, now3(), { set: true }); }
       const k = 1 - Math.exp(-dt * 2.6), want = Math.atan2(-a.dx, -a.dz); let da = want - aim.az; da = Math.atan2(Math.sin(da), Math.cos(da));
-      aim.x = mix(aim.x, a.x + (seg.stop === "maho" ? -1.5 : 0), k); aim.z = mix(aim.z, a.z, k); aim.y = mix(aim.y ?? 0, H(a.x, a.z), k); aim.d = mix(aim.d, (foot ? seg.leg === "hike" ? 13 : 16 : still ? seg.stop === "maho" ? 13 : 17 : 21) * (phone() ? 1.25 : 1), 1 - Math.exp(-dt * 1.3)); aim.el = mix(aim.el, top ? 1.565 : still && seg.stop === "maho" ? .42 : .72, 1 - Math.exp(-dt * 1.3)); aim.az += top ? -aim.az * k : da * (1 - Math.exp(-dt * (still ? 0 : .55))) + (still ? dt * .06 : 0);
+      aim.x = mix(aim.x, a.x + (seg.stop === "maho" ? -1.5 : 0), k); aim.z = mix(aim.z, a.z, k); aim.y = mix(aim.y ?? 0, H(a.x, a.z), k); aim.d = mix(aim.d, (foot ? seg.leg === "hike" ? 13 : seg.leg === "cove" ? 11 : 16 : still ? seg.stop === "maho" ? 13 : 17 : 21) * (phone() ? 1.25 : 1), 1 - Math.exp(-dt * 1.3)); aim.el = mix(aim.el, top ? 1.565 : still && seg.stop === "maho" ? .42 : .72, 1 - Math.exp(-dt * 1.3)); aim.az += top ? -aim.az * k : da * (1 - Math.exp(-dt * (still ? 0 : .55))) + (still ? dt * .06 : 0);
       place(aim.x, aim.y, aim.z, aim.d, aim.el, aim.az);
     } else aim.set = false;
     if (!fly) ctl.update(); cam.lookAt(ctl.target);

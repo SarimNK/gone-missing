@@ -31,6 +31,7 @@ window.SCENES = {
   "Jan 5|Drive to Pic Paradis": { clip: "jeeps", cost: "Covered by the Jeep hire", spot: "stand", say: "Roof down. Two Jeeps, eight of you, one island.", watch: ["hNFMithgM7Y", 136, "Professional Weekenders"] },
   "Jan 5|Pic Paradis hike": { clip: "paradis", spot: "stand", say: "424 metres up, highest point on the island. Then it all goes quiet.", watch: ["t9Fq7ivXcrI", 600, "Star Living"] },
   "Jan 5|Grand Case lunch": { clip: "lolos", cost: "Food, not in the total", spot: "stand", say: "Smoke, salt air, a plastic chair by the sea. Best table on the island.", watch: ["VlCdopRVL6o", 28, "J&L Ventures"] },
+  "Jan 5|Cupecoy Beach": { clip: "cupecoy", spot: "stand", say: "Honey-coloured cliffs, caves at the bottom, sand in between. Most people drive right past.", watch: ["5cpEOLWl4II", 25, "Fit & Away with Ray"] },
   "Jan 5|Maho Beach": { clip: "maho", spot: "exact", say: "You hear it before you see it. Then a jet goes over the sand and the whole beach yells.", watch: ["ZsbBxLLSqqE", 293, "LedKod"] },
   "Jan 5|Town walk": { clip: "philipsburg", name: "Philipsburg", spot: "area", say: "Shops on Front Street, sea on the Boardwalk. Salt in your hair.", watch: ["_jx-DF93FFQ", 165, "Brian 360"] },
   "Jan 5|Istanbul Kebab": { clip: "kebab", cost: "Food, not in the total", tall: 1, spot: "stand", say: "You drove, hiked and got jet-blasted. Eat." },
@@ -65,6 +66,6 @@ window.SCENES = {
 /* polaroids on each folder cover */
 window.COVERS = {
   "Jan 1": ["leave", "fly"], "Jan 2": ["sunrise", "sailaway"], "Jan 3": ["slides", "teppan"], "Jan 4": ["bowling", "carousel"],
-  "Jan 5": ["maho", "jeeps"], "Jan 6": ["liamuiga", "timothy"], "Jan 7": ["scuba", "magens"], "Jan 8": ["pool", "ambercove"],
+  "Jan 5": ["maho", "cupecoy"], "Jan 6": ["liamuiga", "timothy"], "Jan 7": ["scuba", "magens"], "Jan 8": ["pool", "ambercove"],
   "Jan 9": ["sky", "horizon"], "Jan 10": ["southbeach", "havana"], "Jan 11": ["home", "horizon"]
 };

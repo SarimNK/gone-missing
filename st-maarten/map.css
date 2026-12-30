@@ -29,7 +29,7 @@ body:not(.home):not(.loading) h1{opacity:0}
 .pin .l{position:absolute;left:27px;top:-47px;white-space:nowrap;text-align:left;background:var(--ink);padding:4px 9px 5px;font-size:15px;line-height:1.15;font-weight:600}
 .pin .l time{display:block;color:var(--gps);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .pin.left .l{left:auto;right:27px;text-align:right}
-.pin.low .l{top:-32px}.pin.bare .l{display:none}
+.pin.low .l{top:-32px}.pin.high .l{top:-64px}.pin.bare .l{display:none}
 .pin:hover .d{scale:1.12}
 .pin.on{z-index:3}.pin.on .d{background:var(--gps);scale:1.22}.pin.on .d svg{fill:var(--ink)}
 .pin.on::after{content:"";position:absolute;left:-13px;top:-7px;width:26px;height:14px;border:2px solid var(--gps);border-radius:50%;animation:ping 1.7s ease-out infinite}
@@ -121,3 +121,4 @@ body:not(.loading) #loader{opacity:0;visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.pin.on::after{animation:none;opacity:.8;scale:1.6}}
 @media (max-height:520px){.film{aspect-ratio:3.2/1}#panel{max-height:calc(100dvh - var(--dock) - 20px)}}
 .flat body{background:var(--night) url(cover.jpg) 50% 0/auto 250px no-repeat}.flat #top{position:absolute}.flat body:not(.home):not(.loading) h1{opacity:1;font-size:2.3rem}.flat #panel{margin-top:230px}
+@media (min-width:821px) and (hover:hover){.list button{padding-block:7px;min-height:38px}.list .g{padding-block:3px 6px}}
