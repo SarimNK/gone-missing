@@ -1,6 +1,6 @@
 /* made by tools/sync.py from the plan: do not edit by hand */
 window.TRIP = {
- "total": 597,
+ "total": 604,
  "people": 8,
  "days": [
   {
@@ -470,9 +470,9 @@ window.TRIP = {
    "date": "Jan 6",
    "weekday": "Wed",
    "place": "St Kitts",
-   "headline": "Guided Mount Liamuiga volcano hike, then a taxi to Timothy Hill",
-   "cost": 121,
-   "theme": "Mount Liamuiga, Timothy Hill",
+   "headline": "Guided Mount Liamuiga volcano hike, Timothy Hill, Cockleshell Bay beach",
+   "cost": 128,
+   "theme": "Mount Liamuiga, Timothy Hill, Cockleshell Bay",
    "aboard": "5:30",
    "stops": [
     {
@@ -524,25 +524,41 @@ window.TRIP = {
      "hard": false
     },
     {
-     "time": "3:15",
-     "title": "Taxi to Timothy Hill",
-     "note": "10–15 min. One van for 8: a taxi, or a driver booked ahead",
-     "cost": 14,
+     "time": "3:10",
+     "title": "Private taxi",
+     "note": "Booked ahead, fixed price, one van for 8. It stays with you",
+     "cost": 21,
      "extra": "",
      "hard": false
     },
     {
-     "time": "3:30",
+     "time": "3:25",
      "title": "Timothy Hill",
-     "note": "Must-do photo: two seas at once. Stay about 20 min",
+     "note": "Must-do photo: two seas at once. 10 min",
+     "cost": 0,
+     "extra": "",
+     "hard": false
+    },
+    {
+     "time": "4:00",
+     "title": "Cockleshell Bay",
+     "note": "Beach facing Nevis. About 30 min: straight in for a swim",
      "cost": 0,
      "extra": "",
      "hard": false
     },
     {
      "time": "4:30",
-     "title": "Back at the ship",
-     "note": "5:00 at the latest. All aboard about 5:30, sails 6 PM",
+     "title": "Leave the beach",
+     "note": "Whatever time you got there. About 30 min back",
+     "cost": 0,
+     "extra": "",
+     "hard": true
+    },
+    {
+     "time": "5:00",
+     "title": "Back at the port",
+     "note": "Walk to the ship. All aboard about 5:30, sails 6 PM",
      "cost": 0,
      "extra": "",
      "hard": true

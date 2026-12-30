@@ -39,6 +39,7 @@ window.SCENES = {
   "Jan 6|Start the hike": { clip: "liamuiga", cost: "Covered by the guide fee", name: "Mount Liamuiga", spot: "stand", say: "Vines, roots, mud. Halfway up, the trail stops being polite.", watch: ["DL4LC3OBDEg", 333, "Explorcation"] },
   "Jan 6|Crater rim": { clip: "crater", cost: "Covered by the guide fee", spot: "stand", say: "The trees stop. The ground drops. You're looking into a volcano.", watch: ["DL4LC3OBDEg", 463, "Explorcation"] },
   "Jan 6|Timothy Hill": { clip: "timothy", spot: "stand", say: "Two seas in one frame. Rough Atlantic on one side, calm Caribbean on the other.", watch: ["2atQcFewiKY", 8, "IrixGuy's Adventure Channel"] },
+  "Jan 6|Cockleshell Bay": { clip: "cockleshell", cost: "Covered by the private taxi", tall: 1, spot: "stand", say: "Boots off, straight in. You climbed a volcano this morning.", watch: ["0IaVppdlRIM", 0, "Aime to Travel"] },
 
   "Jan 7|Taxi to the dive shop": { clip: "taxi", spot: "area", say: "First ones off the ship. The island is still waking up.", watch: ["2Ov478lU_Mo", 118, "SulkierLeader6", "an open-air taxi ride"] },
   "Jan 7|Scuba dive": { clip: "scuba", spot: "stand", say: "First breath underwater. Then the reef. Then, with luck, a turtle.", watch: ["i_2qPeNjEkk", 300, "Triton's Realm"] },
